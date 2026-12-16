@@ -34,5 +34,7 @@ def test_plain_text_and_mentions():
 
 def test_write_scopes_detected():
     assert write_scopes(["channels:history", "search:read", "users:read"]) == []
+    # Slack adds identify to user tokens on its own; it only reads who you are.
+    assert write_scopes(["identify", "channels:history", "users:read"]) == []
     assert write_scopes(["chat:write", "channels:read", "reactions:write", "im:write", "admin.users:read"]) == \
         ["admin.users:read", "chat:write", "im:write", "reactions:write"]
