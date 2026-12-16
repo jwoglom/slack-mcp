@@ -35,7 +35,7 @@ READ_METHODS = frozenset({
 _WRITE_SCOPE = re.compile(r"(:write\b|:write\.|^admin|^chat:|^files:write|^reactions:write|^pins:write|"
                           r"^bookmarks:write|^reminders:write|^stars:write|^calls:write|^dnd:write|"
                           r"^users\.profile:write|^usergroups:write|^channels:manage|^groups:write|"
-                          r"^im:write|^mpim:write|^channels:join|^client$|^post$|^identify$)")
+                          r"^im:write|^mpim:write|^channels:join|^client$|^post$)")
 
 
 class SlackError(Exception):
