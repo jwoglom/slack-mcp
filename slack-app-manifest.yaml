@@ -1,0 +1,33 @@
+# Paste into https://api.slack.com/apps -> Create New App -> From a manifest (bklan workspace).
+# Only read scopes, and only as a *user* token: the server reads as you and cannot write.
+display_information:
+  name: slack-mcp reader
+  description: Read-only access for James's MCP server
+features: {}
+oauth_config:
+  scopes:
+    user:
+      - channels:history
+      - channels:read
+      - groups:history
+      - groups:read
+      - im:history
+      - im:read
+      - mpim:history
+      - mpim:read
+      - users:read
+      - usergroups:read
+      - search:read
+      - team:read
+settings:
+  event_subscriptions:
+    user_events:
+      - message.channels
+      - message.groups
+      - message.im
+      - message.mpim
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false
